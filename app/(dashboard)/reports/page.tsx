@@ -4,12 +4,13 @@ import { RevRecReport } from '@/components/reports/RevRecReport';
 export default async function ReportsPage({
   searchParams,
 }: {
-  searchParams: { project_id?: string };
+  searchParams: Promise<{ project_id?: string }>;
 }) {
+  const sp = await searchParams;
   const sb = await createClient();
   const { data: projects } = await sb.from('projects').select('id, name, currency').order('name');
 
-  const selectedProjectId = searchParams.project_id ?? projects?.[0]?.id;
+  const selectedProjectId = sp.project_id ?? projects?.[0]?.id;
   const selectedProject   = projects?.find(p => p.id === selectedProjectId);
 
   const { data: entries } = selectedProjectId

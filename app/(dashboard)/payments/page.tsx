@@ -4,10 +4,11 @@ import { PaymentHistory } from '@/components/projects/PaymentHistory';
 export default async function PaymentsPage({
   searchParams,
 }: {
-  searchParams: { page?: string; platform?: string; project_id?: string };
+  searchParams: Promise<{ page?: string; platform?: string; project_id?: string }>;
 }) {
+  const sp = await searchParams;
   const sb = await createClient();
-  const page  = parseInt(searchParams.page ?? '1');
+  const page  = parseInt(sp.page ?? '1');
   const limit = 50;
   const from  = (page - 1) * limit;
 
@@ -20,8 +21,8 @@ export default async function PaymentsPage({
     .order('payment_date', { ascending: false })
     .range(from, from + limit - 1);
 
-  if (searchParams.platform) query = query.eq('platform', searchParams.platform);
-  if (searchParams.project_id) query = query.eq('project_id', searchParams.project_id);
+  if (sp.platform) query = query.eq('platform', sp.platform);
+  if (sp.project_id) query = query.eq('project_id', sp.project_id);
 
   const { data: payments, count } = await query;
 
@@ -47,7 +48,7 @@ export default async function PaymentsPage({
       {/* Filters */}
       <div className="card p-4 flex items-center gap-4 flex-wrap">
         <form className="flex gap-3 flex-wrap">
-          <select name="platform" defaultValue={searchParams.platform ?? ''} className="input w-40">
+          <select name="platform" defaultValue={sp.platform ?? ''} className="input w-40">
             <option value="">All platforms</option>
             <option value="changoapp">Changoapp</option>
             <option value="stripe">Stripe</option>

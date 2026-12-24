@@ -5,11 +5,12 @@ import { MemberUpload } from '@/components/members/MemberUpload';
 export default async function MembersPage({
   searchParams,
 }: {
-  searchParams: { page?: string; q?: string };
+  searchParams: Promise<{ page?: string; q?: string }>;
 }) {
+  const sp = await searchParams;
   const sb = await createClient();
-  const page  = parseInt(searchParams.page ?? '1');
-  const q     = searchParams.q ?? '';
+  const page  = parseInt(sp.page ?? '1');
+  const q     = sp.q ?? '';
   const limit = 25;
   const from  = (page - 1) * limit;
 
