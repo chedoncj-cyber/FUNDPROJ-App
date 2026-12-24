@@ -35,16 +35,16 @@ export default async function ReportsPage({
         <p className="text-slate-500 text-sm mt-1">ASC 606 / IFRS 15 — deferred vs recognised per project</p>
       </div>
 
-      {/* Project selector */}
-      <div className="card p-4 flex items-center gap-4">
+      {/* Project selector — form submit keeps this a Server Component */}
+      <div className="card p-4 flex items-center gap-3 flex-wrap">
         <label className="text-sm font-medium text-slate-700">Project:</label>
-        <form>
-          <select name="project_id" defaultValue={selectedProjectId} className="input max-w-xs"
-            onChange={e => window.location.href = `?project_id=${e.target.value}`}>
+        <form method="GET" className="flex items-center gap-2">
+          <select name="project_id" defaultValue={selectedProjectId} className="input max-w-xs">
             {projects?.map(p => (
               <option key={p.id} value={p.id}>{p.name}</option>
             ))}
           </select>
+          <button type="submit" className="btn-secondary text-sm py-2 px-4">Load</button>
         </form>
       </div>
 
