@@ -2,6 +2,8 @@ import { NextRequest, NextResponse } from 'next/server';
 import { createServiceClient } from '@/lib/supabase/server';
 import { parse } from 'csv-parse/sync';
 
+export const dynamic = 'force-dynamic';
+
 // POST /api/members/upload — bulk CSV import
 export async function POST(req: NextRequest) {
   const sb = createServiceClient();

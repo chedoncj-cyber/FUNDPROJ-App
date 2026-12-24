@@ -2,6 +2,8 @@ import { NextRequest, NextResponse } from 'next/server';
 import { createServiceClient } from '@/lib/supabase/server';
 import { releasePeriod } from '@/lib/revrec/engine';
 
+export const dynamic = 'force-dynamic';
+
 // GET /api/revrec?project_id=xxx  — deferred + recognised summary
 export async function GET(req: NextRequest) {
   const sb = createServiceClient();

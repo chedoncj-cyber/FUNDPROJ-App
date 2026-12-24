@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createServiceClient } from '@/lib/supabase/server';
 
+export const dynamic = 'force-dynamic';
+
 // GET /api/members — alphabetical list (paginated)
 export async function GET(req: NextRequest) {
   const sb = createServiceClient();

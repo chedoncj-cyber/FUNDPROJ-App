@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createServiceClient } from '@/lib/supabase/server';
-import { nanoid } from 'crypto';
+import { randomBytes } from 'crypto';
+
+export const dynamic = 'force-dynamic';
 
 export async function GET(req: NextRequest) {
   const sb = createServiceClient();
@@ -19,7 +21,7 @@ export async function POST(req: NextRequest) {
 
   // Auto-generate project_code if not provided
   const projectCode = body.project_code
-    ?? `PROJ-${body.project_type?.toUpperCase() ?? 'CUSTOM'}-${nanoid(6).toUpperCase()}`;
+    ?? `PROJ-${body.project_type?.toUpperCase() ?? 'CUSTOM'}-${randomBytes(3).toString('hex').toUpperCase()}`;
 
   const { data, error } = await sb
     .from('projects')

@@ -6,6 +6,7 @@ import { normaliseStripe } from '@/lib/payments/normaliser';
 import { generateRecognitionSchedule } from '@/lib/revrec/engine';
 
 export const runtime = 'nodejs';
+export const dynamic = 'force-dynamic';
 
 export async function POST(req: NextRequest) {
   const body = await req.text();
